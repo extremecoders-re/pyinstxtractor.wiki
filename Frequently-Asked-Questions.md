@@ -1,4 +1,4 @@
-## How to extract digital signed exe's?
+## How to extract digitally signed exe's?
 
 Pyinstxtractor will not work with digitally signed exe's as-is. You need to remove the signature first. There are several tools for this purpose:
 
