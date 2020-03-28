@@ -72,4 +72,6 @@ $ python pyinstxtractor/pyinstxtractor.py test-carved
 [+] Possible entry point: test.pyc
 [+] Found 133 files in PYZ archive
 [+] Successfully extracted pyinstaller archive: test-carved
+
+You can now use a python decompiler on the pyc files within the extracted directory
 ```
