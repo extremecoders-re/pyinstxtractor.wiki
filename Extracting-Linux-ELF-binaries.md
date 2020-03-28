@@ -1,8 +1,34 @@
-Pyinstxtractor can also extract Pyinstaller generated ELFs but you need to remove a part of the ELF at the end. The steps are shown below.
+Pyinstxtractor can also extract Pyinstaller generated ELFs but you need to carve out a part the ELF first.
 
-### 1. List the sections headers in the ELF
+## The easy way
 
-Using `readelf` list the section headers.
+Using `objcopy` dump the section named `pydata` to a file.
+
+```
+$ objcopy --dump-section pydata=pydata-dump test
+```
+
+Now you can run pyinstxtractor on the dumped file.
+
+```
+$ python pyinstxtractor.py pydata-dump
+[+] Processing pydata-dump
+[+] Pyinstaller version: 2.1+
+[+] Python version: 37
+[+] Length of package: 10728118 bytes
+[+] Found 52 files in CArchive
+[+] Beginning extraction...please standby
+[+] Possible entry point: pyiboot01_bootstrap.pyc
+[+] Possible entry point: test.pyc
+[+] Found 133 files in PYZ archive
+[+] Successfully extracted pyinstaller archive: pydata-dump
+
+You can now use a python decompiler on the pyc files within the extracted directory
+```
+
+## The long way
+
+Use `readelf` to list the section headers.
 
 ```
 $ readelf -s test
@@ -17,61 +43,34 @@ Section Headers:
        000000000000001c  0000000000000000   A       0     0     1
   [ 2] .note.ABI-tag     NOTE             000000000040021c  0000021c
        0000000000000020  0000000000000000   A       0     0     4
-  [ 3] .note.gnu.build-i NOTE             000000000040023c  0000023c
-       0000000000000024  0000000000000000   A       0     0     4
 
 --- [ snip ] ---
 
-  [24] .data             PROGBITS         0000000000607a00  00007a00
-       0000000000000010  0000000000000000  WA       0     0     8
-  [25] .bss              NOBITS           0000000000607a40  00007a10
-       0000000000010328  0000000000000000  WA       0     0     64
   [26] .comment          PROGBITS         0000000000000000  00007a10
        0000000000000040  0000000000000001  MS       0     0     1
   [27] pydata            PROGBITS         0000000000000000  00007a50
        0000000000a3b2b6  0000000000000000           0     0     1
   [28] .shstrtab         STRTAB           0000000000000000  00a42d06
        00000000000000ff  0000000000000000           0     0     1
-Key to Flags:
-  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
-  L (link order), O (extra OS processing required), G (group), T (TLS),
-  C (compressed), x (unknown), o (OS specific), E (exclude),
-  l (large), p (processor specific)
 ```
-
-Note the size and offset of the `pydata` section at the end. In this example `size=0xa3b2b6` and `offset=0x7a50`
-
-### 2. Carve out a new file excluding everything after `pydata`
-
-Using the size and offset found earlier carve out a new file. You can use `dd`. This may take some time to complete.
+Note the size and offset of the `pydata` section at the end. In this example, `size=0xa3b2b6` and `offset=0x7a50`.
+Using the size and offset carve out the part.
 
 ```
-$ dd if=test ibs=1 count=$((0xa3b2b6+0x7a50)) obs=2M of=test-carved
+$ dd if=test bs=1 skip=$((0x7a50)) count=$((0xa3b2b6)) of=pydata-dump
 ```
-**Alternatively**, instead of `dd` you can use `truncate` to remove the section(s) after `pydata`. In this example, the `shstrtab` section is located immediately after `pydata` at an offset of `0xa42d06`. We want to remove everything starting from this offset.
+However this will run very slowly since the block size is `1`. 
 
-```
-$ truncate -s $((0xa42d06)) test
-```
-
-Note that if you use `truncate` the original file is overwritten, so make sure to make a copy if necessary.
-
-### 3. Extract
-
-You can now run pyinstxtractor on the carved-out/truncated file.
+Instead, you can split it into two `head` commands.
 
 ```
-$ python pyinstxtractor/pyinstxtractor.py test-carved
-[+] Processing test-carved
-[+] Pyinstaller version: 2.1+
-[+] Python version: 37
-[+] Length of package: 10728118 bytes
-[+] Found 52 files in CArchive
-[+] Beginning extraction...please standby
-[+] Possible entry point: pyiboot01_bootstrap.pyc
-[+] Possible entry point: test.pyc
-[+] Found 133 files in PYZ archive
-[+] Successfully extracted pyinstaller archive: test-carved
-
-You can now use a python decompiler on the pyc files within the extracted directory
+$ { head -c $((0x7a50)) >/dev/null; head -c $((0xa3b2b6)); } <test >pydata-dump
 ```
+
+OR a `tail` and `head`.
+
+```
+$ tail -c +$((0x7a50+1)) test | head -c $((0xa3b2b6)) >pydata-dump
+```
+
+You can now run pyinstxtractor on the dumped file.
