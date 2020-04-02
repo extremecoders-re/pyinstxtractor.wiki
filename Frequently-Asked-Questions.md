@@ -21,7 +21,7 @@ Firstly, if you use a different version of Python, pyinstxtractor will not extra
 
 ## Are encrypted pyz archives supported?
 
-pyinstxtractor currently doesn't support encrypted pyz archives. This will be introduced later in the form of a separate script. Currently you can use the following snippet to decrypt encrypted pyc's within the pyz extarcted directory. Note that the script below is written to run on Python 2.7.
+pyinstxtractor currently doesn't support encrypted pyz archives. This will be introduced later in the form of a separate script. Currently you can use the following snippet to decrypt encrypted pyc's within the pyz extracted directory. Note that the script below is written to run on Python 2.7.
 
 ```python
 #!/usr/bin/env python2
