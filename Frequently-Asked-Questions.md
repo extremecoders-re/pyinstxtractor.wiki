@@ -7,7 +7,9 @@ Pyinstxtractor will not work with digitally signed exe's as-is. You need to remo
 * [FileUnsigner](https://www.fluxbytes.com/software-releases/fileunsigner-v1-0/)
 * [signtool](https://fleexlab.blogspot.com/2016/07/removing-digital-signatures-from-file.html)
 
+## Do I need to fix the header of the extracted .pyc's?
 
+You do not need to fix the header of the extracted pyc's. They are automatically taken care of. In case you are using an old version of pyinstxtractor from SourceForge please update to the latest version from here.
 
 
 
