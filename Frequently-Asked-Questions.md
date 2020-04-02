@@ -17,4 +17,4 @@ It's important to use the same version of Python. If you don't know which versio
 
 ## What can go wrong if I use a different version of Python?
 
-Firstly, if you use a different version of Python, pyinstxtractor will not extract the PYZ archive. Secondly, the magic signature of the extracted pyc's (first 4 bytes) in the top-level directory will be wrong.  In such cases, de-compiling the pyc's will fail. If you are familiar with Python internals and pyc file format you can of-course correct the header manually using a hex editor.
+Firstly, if you use a different version of Python, pyinstxtractor will not extract the PYZ archive. Secondly, the magic signature of the extracted pyc's (first 4 bytes) in the top-level directory will be wrong.  In such cases, de-compiling the pyc's will fail. If you are familiar with Python internals and pyc file format you can of-course correct the signature manually using a hex editor.
