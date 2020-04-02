@@ -69,3 +69,7 @@ Python 3.6: \x33\x0d\x00\x00\0\0\0\0\0\0\0\0
 Python 3.7: \x42\x0d\x00\x00\0\0\0\0\0\0\0\0\0\0\0\0
 Python 3.8: \x55\x0d\x00\x00\0\0\0\0\0\0\0\0\0\0\0\0
 ```
+
+## How do I install multiple versions of Python safely?
+
+It's recommended to use [miniconda])https://docs.conda.io/en/latest/miniconda.html) to install and manage multiple versions of Python each in their own isolated environment.
