@@ -19,9 +19,20 @@ It's important to use the same version of Python. If you don't know which versio
 
 Firstly, if you use a different version of Python, pyinstxtractor will not extract the PYZ archive. Secondly, the magic signature of the extracted pyc's (first 4 bytes) in the top-level directory will be wrong.  In such cases, de-compiling the pyc's will fail. If you are familiar with Python internals and pyc file format you can of-course correct the signature manually using a hex editor.
 
+## How do I install multiple versions of Python safely?
+
+It's recommended to use [miniconda](https://docs.conda.io/en/latest/miniconda.html) to install and manage multiple versions of Python, each in their own isolated environment. For example, to create a Python 3.6 environment you can simply do
+
+```
+$ conda create -n my-py3.6-environment python=3.6
+$ conda activate my-py3.6-environment
+```
+
+If you don't like conda, you can use [pyenv](https://github.com/pyenv/pyenv).
+
 ## Are encrypted pyz archives supported?
 
-pyinstxtractor currently doesn't support encrypted pyz archives. This will be introduced later in the form of a separate script. Currently you can use the following snippet to decrypt encrypted pyc's within the pyz extracted directory. Note that the script below is written to run on Python 2.7.
+Pyinstxtractor currently doesn't support encrypted pyz archives. This will be introduced later in the form of a separate script. Currently you can use the following snippet to decrypt encrypted pyc's within the pyz extracted directory. Note that the script below is written to run on Python 2.7.
 
 ```python
 #!/usr/bin/env python2
@@ -69,7 +80,3 @@ Python 3.6: \x33\x0d\x00\x00\0\0\0\0\0\0\0\0
 Python 3.7: \x42\x0d\x00\x00\0\0\0\0\0\0\0\0\0\0\0\0
 Python 3.8: \x55\x0d\x00\x00\0\0\0\0\0\0\0\0\0\0\0\0
 ```
-
-## How do I install multiple versions of Python safely?
-
-It's recommended to use [miniconda](https://docs.conda.io/en/latest/miniconda.html) to install and manage multiple versions of Python each in their own isolated environment.
