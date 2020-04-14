@@ -1,4 +1,4 @@
-Pyinstxtractor can also extract Pyinstaller generated ELFs but you need to carve out a part the ELF first.
+Pyinstxtractor can also extract Pyinstaller generated ELFs but you need to carve out a part of the ELF first.
 
 ## The easy way
 
