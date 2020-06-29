@@ -5,14 +5,14 @@ Pyinstxtractor can also extract Pyinstaller generated ELFs but you need to carve
 Using `objcopy` dump the section named `pydata` to a file.
 
 ```
-$ objcopy --dump-section pydata=pydata-dump test
+$ objcopy --dump-section pydata=pydata.dump testfile.elf
 ```
 
 Now you can run pyinstxtractor on the dumped file.
 
 ```
-$ python pyinstxtractor.py pydata-dump
-[+] Processing pydata-dump
+$ python pyinstxtractor.py pydata.dump
+[+] Processing pydata.dump
 [+] Pyinstaller version: 2.1+
 [+] Python version: 37
 [+] Length of package: 10728118 bytes
@@ -21,7 +21,7 @@ $ python pyinstxtractor.py pydata-dump
 [+] Possible entry point: pyiboot01_bootstrap.pyc
 [+] Possible entry point: test.pyc
 [+] Found 133 files in PYZ archive
-[+] Successfully extracted pyinstaller archive: pydata-dump
+[+] Successfully extracted pyinstaller archive: pydata.dump
 
 You can now use a python decompiler on the pyc files within the extracted directory
 ```
@@ -31,7 +31,7 @@ You can now use a python decompiler on the pyc files within the extracted direct
 Use `readelf` to list the section headers.
 
 ```
-$ readelf -s test
+$ readelf -s testfile.elf
 There are 29 section headers, starting at offset 0xa42e08:
 
 Section Headers:
@@ -57,20 +57,20 @@ Note the size and offset of the `pydata` section at the end. In this example, `s
 Using the size and offset carve out the part.
 
 ```
-$ dd if=test bs=1 skip=$((0x7a50)) count=$((0xa3b2b6)) of=pydata-dump
+$ dd if=testfile.elf bs=1 skip=$((0x7a50)) count=$((0xa3b2b6)) of=pydata.dump
 ```
 However this will run very slowly since the block size is `1`. 
 
 Instead, you can split it into two `head` commands.
 
 ```
-$ { head -c $((0x7a50)) >/dev/null; head -c $((0xa3b2b6)); } <test >pydata-dump
+$ { head -c $((0x7a50)) >/dev/null; head -c $((0xa3b2b6)); } <testfile.elf >pydata.dump
 ```
 
 OR a `tail` and `head`.
 
 ```
-$ tail -c +$((0x7a50+1)) test | head -c $((0xa3b2b6)) >pydata-dump
+$ tail -c +$((0x7a50+1)) testfile.elf | head -c $((0xa3b2b6)) >pydata.dump
 ```
 
 You can now run pyinstxtractor on the dumped file.
