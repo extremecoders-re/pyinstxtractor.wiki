@@ -85,7 +85,7 @@ Python 3.8: \x55\x0d\x00\x00\0\0\0\0\0\0\0\0\0\0\0\0
 
 #### Decrypting PyInstaller >= 4.0
 
-For PyInstaller versions >= 4.0, use ONE of the following scripts instead. This was tested on Python 3.8. Requires the [tinyaes](https://pypi.org/project/tinyaes/) module.
+For PyInstaller versions >= 4.0, use ONE of the following scripts. This was tested on Python 3.8. Requires the [tinyaes](https://pypi.org/project/tinyaes/) module.
 
 ```python
 #!/usr/bin/env python3
