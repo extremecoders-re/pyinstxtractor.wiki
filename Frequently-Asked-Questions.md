@@ -32,7 +32,9 @@ If you don't like conda, you can use [pyenv](https://github.com/pyenv/pyenv).
 
 ## Are encrypted pyz archives supported?
 
-Pyinstxtractor currently doesn't support encrypted pyz archives. This will be introduced later in the form of a separate script. Currently you can use the following snippet to decrypt encrypted pyc's within the pyz extracted directory. Note that the script below is written to run on Python 2.7.
+NOTE: For PyInstaller versions >= 4.0, see down below
+
+Pyinstxtractor currently doesn't support encrypted pyz archives. This will be introduced later in the form of a separate script. Currently you can use the following snippet to decrypt encrypted pyc's within the pyz extracted directory. Note that the script below is written to run on Python 2.7 and will work on PyInstaller versions earlier than 4.0
 
 ```python
 #!/usr/bin/env python2
@@ -79,4 +81,75 @@ Python 3.5: \x17\x0d\x00\x00\0\0\0\0\0\0\0\0
 Python 3.6: \x33\x0d\x00\x00\0\0\0\0\0\0\0\0
 Python 3.7: \x42\x0d\x00\x00\0\0\0\0\0\0\0\0\0\0\0\0
 Python 3.8: \x55\x0d\x00\x00\0\0\0\0\0\0\0\0\0\0\0\0
+```
+
+#### Decrypting PyInstaller >= 4.0
+
+For PyInstaller versions >= 4.0, use ONE of the following scripts instead. This was tested on Python 3.8. Requires the [tinyaes](https://pypi.org/project/tinyaes/) module.
+
+```python
+#!/usr/bin/env python3
+import tinyaes
+import zlib
+
+CRYPT_BLOCK_SIZE = 16
+
+# key obtained from pyimod00_crypto_key
+key = bytes('MySup3rS3cr3tK3y', 'utf-8')
+
+inf = open('base64.pyc.encrypted', 'rb') # encrypted file input
+outf = open('base64.pyc', 'wb') # output file 
+
+# Initialization vector
+iv = inf.read(CRYPT_BLOCK_SIZE)
+cipher = tinyaes.AES(key, iv)
+
+# Decrypt and decompress
+plaintext = zlib.decompress(cipher.CTR_xcrypt_buffer(inf.read()))
+
+# Write pyc header
+# The header below is for Python 3.8
+outf.write(b'\x55\x0d\x00\x00\0\0\0\0\0\0\0\0\0\0\0\0')
+
+# Write decrypted data
+outf.write(plaintext)
+
+inf.close()
+outf.close()
+```
+
+Alternatively, you may use the following script which uses PyCryptoDome instead of tinyaes. (Note: PyInstaller>=4.0 itself uses tinyaes)
+
+```python
+#!/usr/bin/env python3
+from Crypto.Cipher import AES
+from Crypto.Util import Counter
+import zlib
+
+CRYPT_BLOCK_SIZE = 16
+
+# key obtained from pyimod00_crypto_key
+key = bytes('MySup3rS3cr3tK3y', 'utf-8')
+
+inf = open('base64.pyc.encrypted', 'rb') # encrypted file input
+outf = open('base64.pyc', 'wb') # output file 
+
+# Initialization vector
+iv = inf.read(CRYPT_BLOCK_SIZE)
+ctr = Counter.new(128, initial_value=int.from_bytes(iv, byteorder='big'))
+
+cipher = AES.new(key, AES.MODE_CTR, counter=ctr)
+
+# Decrypt and decompress
+plaintext = zlib.decompress(cipher.decrypt(inf.read()))
+
+# Write pyc header
+# The header below is for Python 3.8
+outf.write(b'\x55\x0d\x00\x00\0\0\0\0\0\0\0\0\0\0\0\0')
+
+# Write decrypted data
+outf.write(plaintext)
+
+inf.close()
+outf.close()
 ```
