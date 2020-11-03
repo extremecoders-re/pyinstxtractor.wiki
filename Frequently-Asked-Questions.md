@@ -102,6 +102,7 @@ outf = open('base64.pyc', 'wb') # output file
 
 # Initialization vector
 iv = inf.read(CRYPT_BLOCK_SIZE)
+
 cipher = tinyaes.AES(key, iv)
 
 # Decrypt and decompress
@@ -136,6 +137,7 @@ outf = open('base64.pyc', 'wb') # output file
 
 # Initialization vector
 iv = inf.read(CRYPT_BLOCK_SIZE)
+
 ctr = Counter.new(128, initial_value=int.from_bytes(iv, byteorder='big'))
 
 cipher = AES.new(key, AES.MODE_CTR, counter=ctr)
