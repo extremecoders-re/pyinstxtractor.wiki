@@ -1,4 +1,6 @@
-Pyinstxtractor can also extract Pyinstaller generated ELFs but you need to carve out a part of the ELF first.
+Pyinstxtractor as of now can natively extract Pyinstaller generated ELF binaries (in the same way as Windows exe) without requiring additional tools. However if you face any errors in the process you can follow the old way described below.
+
+First you need to carve out a part of the ELF first.
 
 ## The easy way
 
