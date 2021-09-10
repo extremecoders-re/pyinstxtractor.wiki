@@ -1,11 +1,6 @@
 ## How to extract digitally signed exe's?
 
-Pyinstxtractor will not work with digitally signed exe's as-is. You need to remove the signature first. There are several tools for this purpose:
-
-* [Unsigntool](https://www.softpedia.com/get/System/System-Miscellaneous/Unsigntool.shtml)
-* [RemoveSignCode](https://github.com/ng-pe/RemoveSignCode)
-* [FileUnsigner](https://www.fluxbytes.com/software-releases/fileunsigner-v1-0/)
-* [signtool](https://fleexlab.blogspot.com/2016/07/removing-digital-signatures-from-file.html)
+Digitally signed exe's are now supported without requiring other tools.
 
 ## Do I need to fix the header of the extracted .pyc's?
 
@@ -81,6 +76,7 @@ Python 3.5: \x17\x0d\x00\x00\0\0\0\0\0\0\0\0
 Python 3.6: \x33\x0d\x00\x00\0\0\0\0\0\0\0\0
 Python 3.7: \x42\x0d\x00\x00\0\0\0\0\0\0\0\0\0\0\0\0
 Python 3.8: \x55\x0d\x00\x00\0\0\0\0\0\0\0\0\0\0\0\0
+Python 3.9: \x61\x0d\x0d\x0a\0\0\0\0\0\0\0\0\0\0\0\0
 ```
 
 #### Decrypting PyInstaller >= 4.0
