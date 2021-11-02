@@ -67,16 +67,17 @@ The script can decompile encrypted pyc's from any Python version. However you ne
 
 ```
 Python 2.7: \x03\xf3\x0d\x0a\0\0\0\0
-Python 3.0: \x3b\x0c\x00\x00\0\0\0\0
-Python 3.1: \x4f\x0c\x00\x00\0\0\0\0
-Python 3.2: \x6c\x0c\x00\x00\0\0\0\0
-Python 3.3: \x9e\x0c\x00\x00\0\0\0\0\0\0\0\0
-Python 3.4: \xee\x0c\x00\x00\0\0\0\0\0\0\0\0
-Python 3.5: \x17\x0d\x00\x00\0\0\0\0\0\0\0\0
-Python 3.6: \x33\x0d\x00\x00\0\0\0\0\0\0\0\0
-Python 3.7: \x42\x0d\x00\x00\0\0\0\0\0\0\0\0\0\0\0\0
-Python 3.8: \x55\x0d\x00\x00\0\0\0\0\0\0\0\0\0\0\0\0
+Python 3.0: \x3b\x0c\x0d\x0a\0\0\0\0
+Python 3.1: \x4f\x0c\x0d\x0a\0\0\0\0
+Python 3.2: \x6c\x0c\x0d\x0a\0\0\0\0
+Python 3.3: \x9e\x0c\x0d\x0a\0\0\0\0\0\0\0\0
+Python 3.4: \xee\x0c\x0d\x0a\0\0\0\0\0\0\0\0
+Python 3.5: \x17\x0d\x0d\x0a\0\0\0\0\0\0\0\0
+Python 3.6: \x33\x0d\x0d\x0a\0\0\0\0\0\0\0\0
+Python 3.7: \x42\x0d\x0d\x0a\0\0\0\0\0\0\0\0\0\0\0\0
+Python 3.8: \x55\x0d\x0d\x0a\0\0\0\0\0\0\0\0\0\0\0\0
 Python 3.9: \x61\x0d\x0d\x0a\0\0\0\0\0\0\0\0\0\0\0\0
+Python 3.10: \x6f\x0d\x0d\x0a\0\0\0\0\0\0\0\0\0\0\0\0
 ```
 
 #### Decrypting PyInstaller >= 4.0
