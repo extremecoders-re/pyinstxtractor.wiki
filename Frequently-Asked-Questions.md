@@ -156,7 +156,7 @@ outf.close()
 
 To decrypt all files recursively in the `PYZ-00.pyz_extracted` directory
 
-```
+```python
 import glob
 import zlib
 import tinyaes
