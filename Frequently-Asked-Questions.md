@@ -189,7 +189,6 @@ for p in Path("PYZ-00.pyz_extracted").glob("**/*.pyc.encrypted"):
 	inf.close()
 	outf.close()
 
-
 	# Delete .pyc.encrypted file
 	p.unlink()
 ```
