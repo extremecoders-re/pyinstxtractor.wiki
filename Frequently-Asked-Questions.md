@@ -107,7 +107,7 @@ plaintext = zlib.decompress(cipher.CTR_xcrypt_buffer(inf.read()))
 
 # Write pyc header
 # The header below is for Python 3.8
-outf.write(b'\x55\x0d\x00\x00\0\0\0\0\0\0\0\0\0\0\0\0')
+outf.write(b'\x55\x0d\x0d\x0a\0\0\0\0\0\0\0\0\0\0\0\0')
 
 # Write decrypted data
 outf.write(plaintext)
@@ -144,7 +144,7 @@ plaintext = zlib.decompress(cipher.decrypt(inf.read()))
 
 # Write pyc header
 # The header below is for Python 3.8
-outf.write(b'\x55\x0d\x00\x00\0\0\0\0\0\0\0\0\0\0\0\0')
+outf.write(b'\x55\x0d\x0d\x0a\0\0\0\0\0\0\0\0\0\0\0\0')
 
 # Write decrypted data
 outf.write(plaintext)
