@@ -31,8 +31,11 @@ NOTE: For PyInstaller versions >= 4.0, see down below
 
 Pyinstxtractor currently doesn't support encrypted pyz archives. This will be introduced later in the form of a separate script. Currently you can use the following snippet to decrypt encrypted pyc's within the pyz extracted directory. Note that the script below is written to run on Python 2.7 and will work on PyInstaller versions earlier than 4.0
 
+### Decrypting PyInstaller < 4.0
+
 ```python
 #!/usr/bin/env python2
+# For pyinstaller < 4.0
 from Crypto.Cipher import AES
 import zlib
 
@@ -80,12 +83,13 @@ Python 3.9: \x61\x0d\x0d\x0a\0\0\0\0\0\0\0\0\0\0\0\0
 Python 3.10: \x6f\x0d\x0d\x0a\0\0\0\0\0\0\0\0\0\0\0\0
 ```
 
-#### Decrypting PyInstaller >= 4.0
+### Decrypting PyInstaller >= 4.0
 
 For PyInstaller versions >= 4.0, use ONE of the following scripts. This was tested on Python 3.8. Requires the [tinyaes](https://pypi.org/project/tinyaes/) module.
 
 ```python
 #!/usr/bin/env python3
+# For pyinstaller >= 4.0
 import tinyaes
 import zlib
 
@@ -120,6 +124,7 @@ Alternatively, you may use the following script which uses PyCryptoDome instead 
 
 ```python
 #!/usr/bin/env python3
+# For pyinstaller >=4.0
 from Crypto.Cipher import AES
 from Crypto.Util import Counter
 import zlib
@@ -152,11 +157,54 @@ outf.write(plaintext)
 inf.close()
 outf.close()
 ```
----
 
-To decrypt all files recursively in the `PYZ-00.pyz_extracted` directory
+## How to decrypt all encrypted pyc files at once?
+
+To decrypt all encrypted pyc files in the `PYZ-00.pyz_extracted` directory use the following script.
+
+#### pyinstaller < 4.0
 
 ```python
+# For pyinstaller < 4.0
+import glob
+import zlib
+from Crypto.Cipher import AES
+from pathlib import Path
+
+CRYPT_BLOCK_SIZE = 16
+
+# key obtained from pyimod00_crypto_key
+key = bytes('Downloader-PyJun', 'utf-8')
+
+for p in Path("PYZ-00.pyz_extracted").glob("**/*.pyc.encrypted"):
+	inf = open(p, 'rb') # encrypted file input
+	outf = open(p.with_name(p.stem), 'wb') # output file 
+
+	# Initialization vector
+	iv = inf.read(CRYPT_BLOCK_SIZE)
+
+	cipher = AES.new(key, AES.MODE_CFB, iv)
+
+	# Decrypt and decompress
+	plaintext = zlib.decompress(cipher.decrypt(inf.read()))
+
+	# Write pyc header
+	# The header below is for Python 3.8
+	outf.write(b'\x55\x0d\x0d\x0a\0\0\0\0\0\0\0\0\0\0\0\0')
+
+	# Write decrypted data
+	outf.write(plaintext)
+
+	inf.close()
+	outf.close()
+
+	# Delete .pyc.encrypted file
+	p.unlink()
+```
+#### pyinstaller >= 4.0
+
+```python
+# For pyinstaller >=4.0
 import glob
 import zlib
 import tinyaes
