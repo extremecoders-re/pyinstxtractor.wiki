@@ -160,7 +160,7 @@ outf.close()
 
 ## How to decrypt all encrypted pyc files at once?
 
-To decrypt all encrypted pyc files in the `PYZ-00.pyz_extracted` directory use the following script.
+To decrypt all encrypted pyc files in the `PYZ-00.pyz_extracted` directory you can use the one of the following scripts.
 
 #### pyinstaller < 4.0
 
