@@ -174,7 +174,7 @@ from pathlib import Path
 CRYPT_BLOCK_SIZE = 16
 
 # key obtained from pyimod00_crypto_key
-key = bytes('Downloader-PyJun', 'utf-8')
+key = bytes('MySup3rS3cr3tK3y', 'utf-8')
 
 for p in Path("PYZ-00.pyz_extracted").glob("**/*.pyc.encrypted"):
 	inf = open(p, 'rb') # encrypted file input
