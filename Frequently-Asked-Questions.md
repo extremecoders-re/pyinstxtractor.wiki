@@ -160,7 +160,7 @@ outf.close()
 
 ## How to decrypt all encrypted pyc files at once?
 
-To decrypt all encrypted pyc files in the `PYZ-00.pyz_extracted` directory you can use the one of the following scripts.
+To decrypt all encrypted pyc files in the `PYZ-00.pyz_extracted` directory you can use one of the following script.
 
 #### pyinstaller < 4.0
 
@@ -240,3 +240,15 @@ for p in Path("PYZ-00.pyz_extracted").glob("**/*.pyc.encrypted"):
 	# Delete .pyc.encrypted file
 	p.unlink()
 ```
+
+## How to know if it's using using pyinstaller < 4.0 or >= 4.0?
+
+You can try decompiling the _pyimod02_archive.pyc_ file. If there are references to tinyaes in the decompiled code its using pyinstaller >= 4.0. Else it's pyinstaller < 4.0 and there will be references to pycrypto instead.
+
+You can also check the AES encryption modes to be more sure. Pyinstaller < 4.0 uses AES in CFB mode, there should be the word "CFB" somewhere in the decompiled code. Pyinstaller >= 4.0 uses AES in CTR mode and you should be able to find the word "CTR" in that case.
+
+Summarizing,
+
+Pyinstaller < 4.0  => PyCrypto and CFB
+
+Pyinstaller >= 4.0 => tinyaes and CTR
