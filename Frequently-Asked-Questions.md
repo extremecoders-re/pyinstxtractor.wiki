@@ -241,7 +241,7 @@ for p in Path("PYZ-00.pyz_extracted").glob("**/*.pyc.encrypted"):
 	p.unlink()
 ```
 
-## How to know if it's using using pyinstaller < 4.0 or >= 4.0?
+## How to determine whether the executable has been made pyinstaller < 4.0 or >= 4.0?
 
 You can try decompiling the _pyimod02_archive.pyc_ file. If there are references to tinyaes in the decompiled code its using pyinstaller >= 4.0. Else it's pyinstaller < 4.0 and there will be references to pycrypto instead.
 
