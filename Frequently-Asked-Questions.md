@@ -10,9 +10,13 @@ You do not need to fix the header of the extracted pyc's. They are automatically
 
 It's important to use the same version of Python. If you don't know which version of Python has been used, run the script once and it would tell you the version of Python.
 
+Alternatively use [pyinstxtractor-ng](https://github.com/pyinstxtractor/pyinstxtractor-ng) which doesn't depend on Python to run.
+
 ## What can go wrong if I use a different version of Python?
 
 Firstly, if you use a different version of Python, pyinstxtractor will not extract the PYZ archive. Secondly, the magic signature of the extracted pyc's (first 4 bytes) in the top-level directory will be wrong.  In such cases, de-compiling the pyc's will fail. If you are familiar with Python internals and pyc file format you can of-course correct the signature manually using a hex editor.
+
+pyinstxtractor-ng doesn't have these issues as mentioned in the previous question.
 
 ## How do I install multiple versions of Python safely?
 
