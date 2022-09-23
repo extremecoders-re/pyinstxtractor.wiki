@@ -31,9 +31,13 @@ If you don't like conda, you can use [pyenv](https://github.com/pyenv/pyenv).
 
 ## Are encrypted pyz archives supported?
 
+**Encrypted pyz archives are supported out of the box in [pyinstxtractor-ng](https://github.com/pyinstxtractor/pyinstxtractor-ng).**
+
 NOTE: For PyInstaller versions >= 4.0, see down below
 
-Pyinstxtractor currently doesn't support encrypted pyz archives. This will be introduced later in the form of a separate script. Currently you can use the following snippet to decrypt encrypted pyc's within the pyz extracted directory. Note that the script below is written to run on Python 2.7 and will work on PyInstaller versions earlier than 4.0
+Pyinstxtractor doesn't support encrypted pyz archives. This will be introduced later in the form of a separate script (See pyinstxtractor-ng). 
+
+Currently you can use the following snippet to decrypt encrypted pyc's within the pyz extracted directory. Note that the script below is written to run on Python 2.7 and will work on PyInstaller versions earlier than 4.0
 
 ### Decrypting PyInstaller < 4.0
 
