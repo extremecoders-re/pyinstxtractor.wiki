@@ -165,10 +165,10 @@ if len(compressed_patched_file) > cmprsdDataSize:
 # 4 bytes for entrySize, 4 bytes for filepos
 exe.seek(tocpos + 4 + 4, os.SEEK_SET) 
 
-# Len of compressed data
+# Length of compressed data
 exe.write(struct.pack("!I", len(compressed_patched_file)))
 
-# Len of uncompressed data
+# Length of uncompressed data
 exe.write(struct.pack("!I", len(patched_file)))
 
 # Compression flag (unchanged)
