@@ -162,7 +162,7 @@ compressed_patched_file = zlib.compress(patched_file, 9)
 if len(compressed_patched_file) > cmprsdDataSize:
     raise("Not supported, compressed size of new file is larger")
 
-# 4 bytes for entrySize, 4 bytes for data pos
+# 4 bytes for entrySize, 4 bytes for filepos
 exe.seek(tocpos + 4 + 4, os.SEEK_SET) 
 
 # Len of compressed data
